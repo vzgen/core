@@ -163,10 +163,7 @@ class StreamMuxer:
         opaque=True bypasses the encoder lookup and copies codec parameters
         directly from the template, which is sufficient for remuxing.
         """
-        try:
-            return container.add_stream_from_template(template)
-        except UnknownCodecError:
-            return container.add_stream_from_template(template, opaque=True)
+        return container.add_stream_from_template(template, opaque=True)
 
     def make_new_av(
         self,
